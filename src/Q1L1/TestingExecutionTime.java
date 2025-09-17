@@ -52,7 +52,7 @@ public class TestingExecutionTime {
     // header method
     public static void myHeader(int i){
         System.out.println("=======================================================");
-        System.out.println("Lab Exercise "+i+"-Q"+i);
+        System.out.println("Lab Exercise 1-Q"+i);
         System.out.println("Prepared By: Yue Wang");
         System.out.println("Student Number: 251413222");
         System.out.println("Goal of this Exercise: Checking the code-execution time!");
@@ -63,8 +63,8 @@ public class TestingExecutionTime {
     // footer method
     public static void myFooter(int i){
         System.out.println("=======================================================");
-        System.out.println("Completion of Lab Exercise "+i+"-Q"+i+" is successful!");
-        System.out.println("Signing off - Quazi");
+        System.out.println("Completion of Lab Exercise 1-Q"+i+" is successful!");
+        System.out.println("Signing off - Yue");
         System.out.println("=======================================================");
 
     }

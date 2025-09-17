@@ -1,4 +1,4 @@
-package Q2L2;
+package Q2L1;
 
 public class Pair<K> {
     private K first;

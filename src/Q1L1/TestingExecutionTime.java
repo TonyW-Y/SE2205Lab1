@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class TestingExecutionTime {
     public static Scanner sc = new Scanner(System.in);
 
-    // Driver (Main) method
+    // Main(Driver)
     public static void main(String[] args) {
         myHeader(1); // header
         // user enter number
@@ -13,11 +13,10 @@ public class TestingExecutionTime {
         int number = sc.nextInt();
 
         // if number less than zero return message & exit out
-        if (number < 0) {
-            System.out.println("Please enter a non-negative integer.");
-            myFooter(1);
-            return;
-        }
+        do {
+            System.out.print("Enter a non-negative integer: ");
+            number = sc.nextInt();
+        } while (number < 0);
 
         // Iterative solution in driver
         long StartTime = System.nanoTime();

@@ -1,6 +1,7 @@
 package Q2L1;
 
 public class Pair<K> {
+    // 2 private data types
     private K first;
     private K second;
 

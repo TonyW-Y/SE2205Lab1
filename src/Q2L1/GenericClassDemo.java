@@ -2,10 +2,11 @@ package Q2L1;
 
 public class GenericClassDemo {
     // generic print method
-    public static <T> void print(T[] t) {
-        for (T element : t) {
+    public static <T> void print(T[] array) {
+        for (T element : array) {
             System.out.print(element + " ");
         }
+        //prints new line
         System.out.println();
     }
 
@@ -29,6 +30,7 @@ public class GenericClassDemo {
         //  today's date
         Integer[] today = {17, 9, 2025};
 
+        // use generic print method
         print(names);
         print(today);
 

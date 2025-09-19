@@ -5,38 +5,37 @@ public class WorkingWithArrays {
     public static Scanner sc = new Scanner(System.in);
 
     public static double[] mma5MethodYue(double[] arr){
-        double min = arr[0];
-        double max = arr[0];
+        double minValue = arr[0];
+        double maxValue = arr[0];
         double sum = 0;
         double count = 0;
-        double average;
 
+        //loop through arr
         for(int i=0;i<arr.length;i++) {
             if(arr[i] % 5 == 0){
                 //Find min
 
-                if (arr[i] < min) {
-                    min = arr[i];
+                if (arr[i] < minValue) {
+                    minValue = arr[i];
                 }
                 //Find max
-                if (arr[i] > max) {
-                    max = arr[i];
+                if (arr[i] > maxValue) {
+                    maxValue = arr[i];
                 }
                 sum += arr[i];
                 count++;
 
             }
         }
-        if (count > 0) {
-            average = sum/count;
-        }
-        else{
-            average = 0;
-        }
 
-
-        double[] finalArr = {count,max,min,average,251413222};
-        return finalArr;
+        //Return a double-type reference of a 1D array
+        if(count == 0){
+            System.out.printf("\nIn the array, there was no number ‘divisible by 5’ and hence the average remains 0.00.%n");
+            return new double[]{0, 0, 0, 251413222, count};
+        } else {
+            System.out.printf("Found %.0f numbers that are divisible by 5%n", count);
+            return new double[]{maxValue, minValue, sum/count, 251413222, count};
+        }
     }
 
     // header method
@@ -61,36 +60,29 @@ public class WorkingWithArrays {
 
     public static void main(String[] args) {
         myHeader(3);
+        //prompt for array size
         System.out.print("Enter array size: ");
         int arrSize = sc.nextInt();
         double[] arr = new double[arrSize];
-
+        //prompt for value
         for(int i = 1; i < arrSize + 1; i++){
             System.out.print("Enter value "+i+": ");
             double num = sc.nextDouble();
             arr[i-1] = num;
         }
 
+        //print max min average and student number
+        System.out.println("\nHere is the result......");
         double[] ans = mma5MethodYue(arr);
-        if(ans[0] == 0){
-            System.out.println("\nHere is the result......");
-            System.out.printf("\nIn the array, there was no number ‘divisible by 5’ and hence the average remains %.2f.%n", ans[3]);
-        }
-
-        else{
-            System.out.println("\nHere is the result......");
-            System.out.printf("Found %.0f numbers that are divisible by 5\n",ans[0]);
-            System.out.printf("The max is %.2f.%n",ans[1]);
-            System.out.printf("The min is %.2f.%n",ans[2]);
-            System.out.printf("The average of the ‘divisible by 5 numbers’ is %.2f.%n",ans[3]);
-            System.out.printf("My student number is %.0f.%n",ans[4]);
+        if(ans[4] != 0){
+            System.out.printf("The max is %.2f.%n", ans[0]);
+            System.out.printf("The min is %.2f.%n", ans[1]);
+            System.out.printf("The average of the ‘divisible by 5 numbers’ is %.2f.%n", ans[2]);
+            System.out.printf("My student number is %.0f.%n", ans[3]);
         }
 
         myFooter(3);
     }
-
-
-
 
 
 }
